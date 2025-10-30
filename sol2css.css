@@ -1,0 +1,326 @@
+:root {
+    --primary-color: #f7931e; /* Orange for CTA and active links */
+    --dark-blue: #1c2732; /* Header and main dark background */
+    --light-gray: #f4f4f4; /* Background for some sections */
+    --text-color: #333;
+    --white: #fff;
+    --font-family: 'Arial', sans-serif; /* Use a specific font like 'Inter' if available */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    width: 80%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Buttons --- */
+.cta-button, .login-button {
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.login-button {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+}
+
+.cta-button {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: 2px solid var(--primary-color);
+    font-size: 1.2em;
+}
+
+/* --- Header --- */
+header {
+    background-color: var(--dark-blue);
+    color: var(--white);
+    padding: 15px 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.logo img {
+    height: 30px; /* Adjust as needed */
+    margin-right: 8px;
+    filter: invert(1); /* To make a white logo visible on dark background */
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li a {
+    color: var(--white);
+    text-decoration: none;
+    padding: 10px 15px;
+    transition: color 0.3s;
+}
+
+nav ul li a.active {
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 8px; /* Offset for border */
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    position: relative;
+    background: url('hero-bg.jpg') no-repeat center center/cover; /* REPLACE 'hero-bg.jpg' with your image */
+    height: 600px; /* Adjust height as needed */
+    display: flex;
+    align-items: center;
+    color: var(--white);
+    text-align: left;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* This gradient simulates the dark overlay on the left */
+    background: linear-gradient(to right, rgba(28, 39, 50, 0.8) 0%, rgba(28, 39, 50, 0.2) 50%, transparent 70%);
+}
+
+.hero-content {
+    position: relative; /* Bring content above the overlay */
+    z-index: 10;
+    max-width: 50%; /* Confine text to the left side */
+    padding-left: 20px;
+}
+
+.hero-content h1 {
+    font-size: 3.5em;
+    margin-bottom: 20px;
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+/* --- General Section Styling --- */
+section {
+    padding: 50px 0;
+    text-align: center;
+}
+
+.section-heading {
+    text-transform: uppercase;
+    font-size: 1.5em;
+    margin-bottom: 40px;
+    font-weight: 300;
+    color: var(--text-color);
+}
+
+/* --- Features Section --- */
+.features-section {
+    padding-top: 80px;
+}
+
+.features-grid {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+}
+
+.feature-card {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    flex-basis: 30%;
+}
+
+.feature-card i {
+    font-size: 2em;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    color: var(--dark-blue);
+}
+
+/* --- How It Works Section --- */
+.how-it-works-section {
+    padding-bottom: 80px;
+}
+
+.process-flow {
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.step {
+    position: relative;
+    width: 150px;
+    padding: 20px;
+    margin: 0 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    background-color: var(--white);
+}
+
+.step i {
+    font-size: 2em;
+    color: var(--dark-blue);
+}
+
+/* CSS to draw the connecting line/arrow */
+.step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -70px; /* Half the margin plus the circle padding */
+    width: 70px; /* Length of the line */
+    height: 1px;
+    background-color: #ccc;
+    transform: translateY(-50%);
+}
+
+/* --- Testimonials Section --- */
+.testimonials-section {
+    background-color: var(--light-gray);
+    text-align: left;
+}
+
+.testimonials-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.testimonial-cards {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 50px;
+}
+
+.testimonial-card {
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+}
+
+.testimonial-card img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+}
+
+.small-card {
+    flex-basis: 30%;
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.small-card img {
+    margin-bottom: 10px;
+    margin-right: 0;
+}
+
+.large-card {
+    flex-basis: 70%;
+    justify-content: flex-start;
+}
+
+.large-card .quote-text {
+    line-height: 1.2;
+}
+
+.large-card p {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--dark-blue);
+    margin-bottom: 5px;
+}
+
+.logo-strip {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 40px;
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+}
+
+.logo-strip p {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: var(--dark-blue);
+}
+
+.logo-strip img {
+    height: 30px; /* Adjust logo size */
+    opacity: 0.7;
+}
+
+.full-text-testimonials h3 {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    color: var(--dark-blue);
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--dark-blue);
+    color: #aaa;
+    padding: 20px 0;
+    font-size: 0.9em;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.social-links a {
+    color: #aaa;
+    font-size: 1.2em;
+    margin-left: 15px;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--primary-color);
+}
