@@ -1,0 +1,157 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book {{ station.name }} - Sol-EV</title>
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-box" style="max-width: 700px;">
+            <div class="auth-header">
+                <h1 class="auth-title">Book Charging Slot</h1>
+                <p class="auth-subtitle">{{ station.name }}</p>
+            </div>
+
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div style="background: #f4f4f4; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                <p style="margin: 5px 0;"><strong>Location:</strong> {{ station.city }}, {{ station.state }}</p>
+                <p style="margin: 5px 0;"><strong>Base Price:</strong> ₹{{ station.price_per_hour }}/hour</p>
+                <p style="margin: 5px 0;"><strong>Available Slots:</strong> {{ station.available_slots }}/{{ station.total_slots }}</p>
+            </div>
+
+            <form method="post" class="auth-form" id="bookingForm">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-bolt"></i> Charging Speed</label>
+                    <select name="charging_speed" id="chargingSpeed" class="form-input" required>
+                        <option value="50">Basic - ₹50/hour (Standard Speed)</option>
+                        <option value="80" selected>Premium - ₹80/hour (Fast Charging)</option>
+                        <option value="120">Ultra Fast - ₹120/hour (Rapid Charging)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-calendar"></i> Booking Date</label>
+                    {{ form.booking_date }}
+                    {% if form.booking_date.errors %}
+                        {{ form.booking_date.errors }}
+                    {% endif %}
+                </div>
+
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-clock"></i> Start Time</label>
+                        {{ form.start_time }}
+                        {% if form.start_time.errors %}
+                            {{ form.start_time.errors }}
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-clock"></i> End Time</label>
+                        {{ form.end_time }}
+                        {% if form.end_time.errors %}
+                            {{ form.end_time.errors }}
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-car"></i> Vehicle Number</label>
+                    {{ form.vehicle_number }}
+                    {% if form.vehicle_number.errors %}
+                        {{ form.vehicle_number.errors }}
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-comment"></i> Special Requests (Optional)</label>
+                    {{ form.special_requests }}
+                    {% if form.special_requests.errors %}
+                        {{ form.special_requests.errors }}
+                    {% endif %}
+                </div>
+
+                <div style="background: linear-gradient(135deg, #f7931e 0%, #e68419 100%); padding: 20px; border-radius: 8px; margin: 20px 0; color: white;">
+                    <h3 style="margin: 0 0 10px 0;"><i class="fas fa-calculator"></i> Estimated Cost</h3>
+                    <p style="margin: 5px 0; font-size: 2em; font-weight: bold;" id="estimatedCost">₹0</p>
+                    <p style="margin: 5px 0; font-size: 0.9em; opacity: 0.9;" id="durationText">Select time to calculate</p>
+                </div>
+
+                <button type="submit" class="auth-button"><i class="fas fa-check"></i> CONFIRM BOOKING</button>
+            </form>
+
+            <div class="auth-links">
+                <a href="{% url 'full:station_detail' station.id %}">← Back to Station Details</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('bookingForm');
+        const startTimeInput = document.querySelector('input[name="start_time"]');
+        const endTimeInput = document.querySelector('input[name="end_time"]');
+        const chargingSpeed = document.getElementById('chargingSpeed');
+        const estimatedCost = document.getElementById('estimatedCost');
+        const durationText = document.getElementById('durationText');
+
+        function calculateCost() {
+            const startVal = startTimeInput.value;
+            const endVal = endTimeInput.value;
+            
+            if (!startVal || !endVal) {
+                estimatedCost.textContent = '₹0';
+                durationText.textContent = 'Select start and end time';
+                return;
+            }
+
+            // Parse time values
+            const [startHour, startMin] = startVal.split(':').map(Number);
+            const [endHour, endMin] = endVal.split(':').map(Number);
+            
+            // Calculate total minutes
+            const startTotalMin = startHour * 60 + startMin;
+            const endTotalMin = endHour * 60 + endMin;
+            
+            // Calculate duration in hours
+            const durationMin = endTotalMin - startTotalMin;
+            
+            if (durationMin <= 0) {
+                estimatedCost.textContent = '₹0';
+                durationText.textContent = 'End time must be after start time';
+                return;
+            }
+            
+            const hours = durationMin / 60;
+            const pricePerHour = parseFloat(chargingSpeed.value);
+            const total = hours * pricePerHour;
+            
+            estimatedCost.textContent = '₹' + total.toFixed(2);
+            durationText.textContent = hours.toFixed(1) + ' hours @ ₹' + pricePerHour + '/hour';
+        }
+
+        // Add event listeners
+        if (startTimeInput) startTimeInput.addEventListener('change', calculateCost);
+        if (endTimeInput) endTimeInput.addEventListener('change', calculateCost);
+        if (chargingSpeed) chargingSpeed.addEventListener('change', calculateCost);
+        
+        // Also listen for input events for real-time updates
+        if (startTimeInput) startTimeInput.addEventListener('input', calculateCost);
+        if (endTimeInput) endTimeInput.addEventListener('input', calculateCost);
+    </script>
+</body>
+</html>
