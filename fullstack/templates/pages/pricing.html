@@ -1,0 +1,119 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - Sol-EV</title>
+    <link rel="stylesheet" href="{% static 'css/sol2css.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="{% static 'images/WhatsApp Image 2025-11-12 at 19.50.49_f3cf6995.jpg' %}" alt="Sol-EV Logo">
+                <span>Sol-EV</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="{% url 'full:home' %}">Home</a></li>
+                    <li><a href="{% url 'full:how_it_works' %}">How It Works</a></li>
+                    <li><a href="{% url 'full:locations' %}">Locations</a></li>
+                    <li><a href="{% url 'full:pricing' %}" class="active">Pricing</a></li>
+                    <li><a href="{% url 'full:contact' %}">Contact Us</a></li>
+                </ul>
+            </nav>
+            {% if user.is_authenticated %}
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <span style="color: white;">{{ user.first_name|default:user.username }}</span>
+                    <a href="{% url 'full:profile' %}" class="login-button" style="text-decoration: none; background-color: #2c3e50;">Profile</a>
+                    <a href="{% url 'full:logout' %}" class="login-button" style="text-decoration: none;">Logout</a>
+                </div>
+            {% else %}
+                <a href="{% url 'full:login' %}" class="login-button" style="text-decoration: none;">Login / Register</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <section style="padding: 80px 0; background-color: #f4f4f4;">
+        <div class="container">
+            <h1 style="text-align: center; font-size: 2.5em; margin-bottom: 20px; color: #1c2732;">PRICING PLANS</h1>
+            <p style="text-align: center; color: #666; margin-bottom: 50px; font-size: 1.1em;">Simple, transparent pricing for your EV charging needs</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1000px; margin: 0 auto;">
+                
+                <div style="background: white; border-radius: 15px; padding: 40px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.1); transition: transform 0.3s;">
+                    <i class="fas fa-bolt" style="font-size: 3em; color: #f7931e; margin-bottom: 20px;"></i>
+                    <h3 style="color: #1c2732; font-size: 1.8em; margin-bottom: 15px;">BASIC</h3>
+                    <div style="margin: 30px 0;">
+                        <span style="font-size: 3em; font-weight: bold; color: #f7931e;">₹50</span>
+                        <span style="color: #666;">/hour</span>
+                    </div>
+                    <ul style="list-style: none; padding: 0; margin: 30px 0; text-align: left;">
+                        <li style="padding: 10px 0; border-bottom: 1px solid #eee;"><i class="fas fa-check" style="color: #28a745; margin-right: 10px;"></i> Standard Charging Speed</li>
+                        <li style="padding: 10px 0; border-bottom: 1px solid #eee;"><i class="fas fa-check" style="color: #28a745; margin-right: 10px;"></i> 24/7 Access</li>
+                        <li style="padding: 10px 0; border-bottom: 1px solid #eee;"><i class="fas fa-check" style="color: #28a745; margin-right: 10px;"></i> Basic Support</li>
+                        <li style="padding: 10px 0;"><i class="fas fa-check" style="color: #28a745; margin-right: 10px;"></i> Pay Per Use</li>
+                    </ul>
+                    <a href="{% url 'full:locations' %}" class="cta-button" style="text-decoration: none; display: block;">GET STARTED</a>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #f7931e 0%, #e68419 100%); border-radius: 15px; padding: 40px; text-align: center; box-shadow: 0 10px 30px rgba(247, 147, 30, 0.4); transform: scale(1.05); position: relative;">
+                    <div style="position: absolute; top: -15px; right: 20px; background: #1c2732; color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.8em; font-weight: bold;">POPULAR</div>
+                    <i class="fas fa-star" style="font-size: 3em; color: white; margin-bottom: 20px;"></i>
+                    <h3 style="color: white; font-size: 1.8em; margin-bottom: 15px;">PREMIUM</h3>
+                    <div style="margin: 30px 0;">
+                        <span style="font-size: 3em; font-weight: bold; color: white;">₹80</span>
+                        <span style="color: white; opacity: 0.9;">/hour</span>
+                    </div>
+                    <ul style="list-style: none; padding: 0; margin: 30px 0; text-align: left;">
+                        <li style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.2); color: white;"><i class="fas fa-check" style="margin-right: 10px;"></i> Fast Charging Speed</li>
+                        <li style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.2); color: white;"><i class="fas fa-check" style="margin-right: 10px;"></i> Priority Booking</li>
+                        <li style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.2); color: white;"><i class="fas fa-check" style="margin-right: 10px;"></i> Premium Support</li>
+                        <li style="padding: 10px 0; color: white;"><i class="fas fa-check" style="margin-right: 10px;"></i> 10% Discount</li>
+                    </ul>
+                    <a href="{% url 'full:locations' %}" style="background: white; color: #f7931e; text-decoration: none; display: block; padding: 14px; border-radius: 5px; font-weight: bold; transition: all 0.3s;">GET STARTED</a>
+                </div>
+
+                <div style="background: white; border-radius: 15px; padding: 40px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.1); transition: transform 0.3s;">
+                    <i class="fas fa-crown" style="font-size: 3em; color: #f7931e; margin-bottom: 20px;"></i>
+                    <h3 style="color: #1c2732; font-size: 1.8em; margin-bottom: 15px;">ULTRA FAST</h3>
+                    <div style="margin: 30px 0;">
+                        <span style="font-size: 3em; font-weight: bold; color: #f7931e;">₹120</span>
+                        <span style="color: #666;">/hour</span>
+                    </div>
+                    <ul style="list-style: none; padding: 0; margin: 30px 0; text-align: left;">
+                        <li style="padding: 10px 0; border-bottom: 1px solid #eee;"><i class="fas fa-check" style="color: #28a745; margin-right: 10px;"></i> Ultra Fast Charging</li>
+                        <li style="padding: 10px 0; border-bottom: 1px solid #eee;"><i class="fas fa-check" style="color: #28a745; margin-right: 10px;"></i> VIP Booking</li>
+                        <li style="padding: 10px 0; border-bottom: 1px solid #eee;"><i class="fas fa-check" style="color: #28a745; margin-right: 10px;"></i> 24/7 Dedicated Support</li>
+                        <li style="padding: 10px 0;"><i class="fas fa-check" style="color: #28a745; margin-right: 10px;"></i> 20% Discount</li>
+                    </ul>
+                    <a href="{% url 'full:locations' %}" class="cta-button" style="text-decoration: none; display: block;">GET STARTED</a>
+                </div>
+
+            </div>
+
+            <div style="text-align: center; margin-top: 60px; padding: 40px; background: white; border-radius: 10px;">
+                <h3 style="color: #1c2732; margin-bottom: 20px;">Need a Custom Plan?</h3>
+                <p style="color: #666; margin-bottom: 20px;">Contact us for enterprise solutions and bulk booking discounts</p>
+                <a href="{% url 'full:contact' %}" class="cta-button" style="text-decoration: none; display: inline-block;">CONTACT US</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© 2025 Sol-EV. All Rights are Reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

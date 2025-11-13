@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works - Sol-EV</title>
+    <link rel="stylesheet" href="{% static 'css/sol2css.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="{% static 'images/WhatsApp Image 2025-11-12 at 19.50.49_f3cf6995.jpg' %}" alt="Sol-EV Logo">
+                <span>Sol-EV</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="{% url 'full:home' %}">Home</a></li>
+                    <li><a href="{% url 'full:how_it_works' %}" class="active">How It Works</a></li>
+                    <li><a href="{% url 'full:locations' %}">Locations</a></li>
+                    <li><a href="{% url 'full:pricing' %}">Pricing</a></li>
+                    <li><a href="{% url 'full:contact' %}">Contact Us</a></li>
+                </ul>
+            </nav>
+            {% if user.is_authenticated %}
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <span style="color: white;">{{ user.first_name|default:user.username }}</span>
+                    <a href="{% url 'full:profile' %}" class="login-button" style="text-decoration: none; background-color: #2c3e50;">Profile</a>
+                    <a href="{% url 'full:logout' %}" class="login-button" style="text-decoration: none;">Logout</a>
+                </div>
+            {% else %}
+                <a href="{% url 'full:login' %}" class="login-button" style="text-decoration: none;">Login / Register</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <section style="padding: 80px 0; background-color: #f4f4f4;">
+        <div class="container">
+            <h1 style="text-align: center; font-size: 2.5em; margin-bottom: 50px; color: #1c2732;">HOW IT WORKS</h1>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-top: 50px;">
+                <div style="text-align: center; padding: 30px; background: white; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                    <div style="width: 80px; height: 80px; background: #f7931e; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 2em; color: white; font-weight: bold;">1</div>
+                    <i class="fas fa-search" style="font-size: 3em; color: #f7931e; margin-bottom: 20px;"></i>
+                    <h3 style="color: #1c2732; margin-bottom: 15px;">SEARCH LOCATION</h3>
+                    <p style="color: #666;">Enter your city or area to find nearby charging stations</p>
+                </div>
+
+                <div style="text-align: center; padding: 30px; background: white; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                    <div style="width: 80px; height: 80px; background: #f7931e; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 2em; color: white; font-weight: bold;">2</div>
+                    <i class="fas fa-map-marker-alt" style="font-size: 3em; color: #f7931e; margin-bottom: 20px;"></i>
+                    <h3 style="color: #1c2732; margin-bottom: 15px;">SELECT STATION</h3>
+                    <p style="color: #666;">Choose from available charging stations near you</p>
+                </div>
+
+                <div style="text-align: center; padding: 30px; background: white; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                    <div style="width: 80px; height: 80px; background: #f7931e; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 2em; color: white; font-weight: bold;">3</div>
+                    <i class="fas fa-calendar-alt" style="font-size: 3em; color: #f7931e; margin-bottom: 20px;"></i>
+                    <h3 style="color: #1c2732; margin-bottom: 15px;">BOOK YOUR SLOT</h3>
+                    <p style="color: #666;">Select date, time and book your charging slot</p>
+                </div>
+
+                <div style="text-align: center; padding: 30px; background: white; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                    <div style="width: 80px; height: 80px; background: #f7931e; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 2em; color: white; font-weight: bold;">4</div>
+                    <i class="fas fa-charging-station" style="font-size: 3em; color: #f7931e; margin-bottom: 20px;"></i>
+                    <h3 style="color: #1c2732; margin-bottom: 15px;">CHARGE YOUR EV</h3>
+                    <p style="color: #666;">Arrive at the station and charge your vehicle hassle-free</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 60px;">
+                <a href="{% url 'full:locations' %}" class="cta-button" style="text-decoration: none; display: inline-block;">FIND STATIONS NOW</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© 2025 Sol-EV. All Rights are Reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

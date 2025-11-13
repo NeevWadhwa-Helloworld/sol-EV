@@ -1,0 +1,62 @@
+╔══════════════════════════════════════════════════════════════╗
+║          HOW TO ADD YOUR EMAIL CREDENTIALS                   ║
+╚══════════════════════════════════════════════════════════════╝
+
+📧 QUICK SETUP (5 Minutes)
+
+STEP 1: Get Gmail App Password
+   1. Go to: https://myaccount.google.com/security
+   2. Enable "2-Step Verification"
+   3. Click "App passwords"
+   4. Generate password for "Mail" → "Other (Sol-EV)"
+   5. Copy the 16-character password
+
+STEP 2: Update Settings
+   Open: fullstack/fullstack/settings.py
+   
+   Find these lines (around line 140):
+   
+   EMAIL_HOST_USER = ''  # TODO: Add your email here
+   EMAIL_HOST_PASSWORD = ''  # TODO: Add your app password here
+   
+   Change to:
+   
+   EMAIL_HOST_USER = 'your-email@gmail.com'
+   EMAIL_HOST_PASSWORD = 'xxxx xxxx xxxx xxxx'  # Your app password
+
+STEP 3: Restart Server
+   Stop the server (Ctrl+C)
+   Run: python manage.py runserver
+
+STEP 4: Test It!
+   - Register a new user → Check email
+   - Login → Check email
+   - Reset password → Check email
+
+✅ WHAT'S WORKING NOW:
+
+✓ Database migrations completed - All data will save!
+✓ User registration saves to database
+✓ Login/logout working perfectly
+✓ Password reset functional
+✓ Email system ready (just add credentials)
+
+📧 EMAILS THAT WILL BE SENT:
+
+1. Registration Email - "Welcome to Sol-EV!"
+2. Login Notification - "You've logged in"
+3. Password Reset - "Reset your password"
+
+🔒 SECURITY NOTE:
+
+Your passwords are hashed and secure in the database.
+Email credentials should be kept private.
+
+⚠️ UNTIL YOU ADD EMAIL CREDENTIALS:
+
+Emails will print to the console (terminal) where Django runs.
+This is perfect for testing!
+
+═══════════════════════════════════════════════════════════════
+
+Need help? Check EMAIL_SETUP.md for detailed instructions!

@@ -1,0 +1,113 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - Sol-EV</title>
+    <link rel="stylesheet" href="{% static 'css/sol2css.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="{% static 'images/WhatsApp Image 2025-11-12 at 19.50.49_f3cf6995.jpg' %}" alt="Sol-EV Logo">
+                <span>Sol-EV</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="{% url 'full:home' %}">Home</a></li>
+                    <li><a href="{% url 'full:how_it_works' %}">How It Works</a></li>
+                    <li><a href="{% url 'full:locations' %}">Locations</a></li>
+                    <li><a href="{% url 'full:pricing' %}">Pricing</a></li>
+                    <li><a href="{% url 'full:contact' %}">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <span style="color: white;">{{ user.first_name|default:user.username }}</span>
+                <a href="{% url 'full:profile' %}" class="login-button" style="text-decoration: none; background-color: #2c3e50;">Profile</a>
+                <a href="{% url 'full:logout' %}" class="login-button" style="text-decoration: none;">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <section style="padding: 80px 0; background-color: #f4f4f4;">
+        <div class="container">
+            <h1 style="text-align: center; font-size: 2.5em; margin-bottom: 50px; color: #1c2732;">MY BOOKINGS</h1>
+            
+            {% if messages %}
+            <div style="max-width: 800px; margin: 0 auto 30px;">
+                {% for message in messages %}
+                <div style="padding: 15px; border-radius: 5px; margin-bottom: 10px; background-color: {% if message.tags == 'success' %}#d4edda{% else %}#f8d7da{% endif %}; color: {% if message.tags == 'success' %}#155724{% else %}#721c24{% endif %};">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% if bookings %}
+            <div style="max-width: 1000px; margin: 0 auto;">
+                {% for booking in bookings %}
+                <div style="background: white; border-radius: 10px; padding: 30px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                    <div style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 20px;">
+                        <div style="flex: 1; min-width: 250px;">
+                            <h3 style="color: #1c2732; margin-bottom: 15px;"><i class="fas fa-charging-station" style="color: #f7931e;"></i> {{ booking.station.name }}</h3>
+                            <p style="color: #666; margin: 8px 0;"><i class="fas fa-map-marker-alt" style="color: #f7931e; width: 20px;"></i> {{ booking.station.city }}, {{ booking.station.state }}</p>
+                            <p style="color: #666; margin: 8px 0;"><i class="fas fa-calendar" style="color: #f7931e; width: 20px;"></i> {{ booking.booking_date }}</p>
+                            <p style="color: #666; margin: 8px 0;"><i class="fas fa-clock" style="color: #f7931e; width: 20px;"></i> {{ booking.start_time }} - {{ booking.end_time }}</p>
+                            <p style="color: #666; margin: 8px 0;"><i class="fas fa-car" style="color: #f7931e; width: 20px;"></i> {{ booking.vehicle_number }}</p>
+                        </div>
+                        
+                        <div style="text-align: right;">
+                            <div style="background: {% if booking.status == 'confirmed' %}#28a745{% elif booking.status == 'cancelled' %}#dc3545{% else %}#ffc107{% endif %}; color: white; padding: 8px 20px; border-radius: 20px; display: inline-block; margin-bottom: 15px; font-weight: bold;">
+                                {{ booking.get_status_display|upper }}
+                            </div>
+                            <p style="font-size: 1.8em; font-weight: bold; color: #f7931e; margin: 10px 0;">₹{{ booking.total_price }}</p>
+                            <p style="color: #999; font-size: 0.9em;">{{ booking.duration_hours }} hours</p>
+                            
+                            {% if booking.status == 'confirmed' or booking.status == 'pending' %}
+                            <form method="post" action="{% url 'full:cancel_booking' booking.id %}" style="margin-top: 15px;">
+                                {% csrf_token %}
+                                <button type="submit" style="background: #dc3545; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold;" onclick="return confirm('Are you sure you want to cancel this booking?')">
+                                    <i class="fas fa-times"></i> CANCEL BOOKING
+                                </button>
+                            </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    {% if booking.special_requests %}
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee;">
+                        <p style="color: #666;"><strong>Special Requests:</strong> {{ booking.special_requests }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div style="text-align: center; padding: 60px 20px; background: white; border-radius: 10px; max-width: 600px; margin: 0 auto;">
+                <i class="fas fa-calendar-times" style="font-size: 4em; color: #ddd; margin-bottom: 20px;"></i>
+                <h3 style="color: #666; margin-bottom: 15px;">No Bookings Yet</h3>
+                <p style="color: #999; margin-bottom: 30px;">Start booking charging slots for your EV!</p>
+                <a href="{% url 'full:locations' %}" class="cta-button" style="text-decoration: none; display: inline-block;">FIND STATIONS</a>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© 2025 Sol-EV. All Rights are Reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
